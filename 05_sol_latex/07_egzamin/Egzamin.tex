@@ -1,0 +1,218 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.0cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+
+\definecolor{navy}{RGB}{20, 55, 100}
+\definecolor{slate}{RGB}{60, 75, 95}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{slate}}{Zagadnienie \thesubsection.}{0.5em}{}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{4pt}
+
+\title{\textbf{\color{navy}EGZAMIN LICENCJACKI Z FIZYKI (I STOPIEŃ)}\\[4pt]
+\large Opracowanie zagadnień egzaminacyjnych}
+\author{Fizyka -- studia I stopnia}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% =========================================================================
+% CZĘŚĆ I: FIZYKA OGÓLNA
+% =========================================================================
+\section{Fizyka ogólna}
+
+\subsection{Zasady dynamiki Newtona. Pęd. Zasada zachowania pędu.}
+Zasady dynamiki Newtona formułują prawa ruchu ciał makroskopowych w inercjalnych układach odniesienia przy małych prędkościach ($v \ll c$):
+\begin{enumerate}
+    \item \textbf{I zasada dynamiki (zasada bezwładności):} Jeżeli wypadkowa sił działających na ciało jest równa zero ($\vec{F}_w = \vec{0}$), to ciało pozostaje w spoczynku lub porusza się ruchem jednostajnym prostoliniowym ($\vec{v} = \text{const}$). Własność oporu przeciw zmianom stanu ruchu nazywamy bezwładnością, a jej miarą w mechanice klasycznej jest masa bezwładna $m$.
+    \item \textbf{II zasada dynamiki:} W inercjalnym układzie odniesienia pochodna pędu punktu materialnego względem czasu jest równa sile wypadkowej działającej na ten punkt:
+    \[
+        \frac{d\vec{p}}{dt} = \vec{F}_w, \qquad \text{gdzie } \vec{p} = m\vec{v}.
+    \]
+    Dla masy stałej w czasie otrzymujemy postać $\vec{F}_w = m\frac{d\vec{v}}{dt} = m\vec{a}$. Pęd $\vec{p}$ jest wielkością wektorową o jednostce $[p] = \text{kg}\cdot\text{m/s} = \text{N}\cdot\text{s}$. Całka siły po czasie nazywana jest \textbf{impulsem siły}: $\Delta\vec{p} = \int_{t_1}^{t_2} \vec{F}_w(t)\,dt$.
+    \item \textbf{III zasada dynamiki (akcji i reakcji):} Jeżeli ciało $A$ działa na ciało $B$ siłą $\vec{F}_{AB}$, to ciało $B$ działa na ciało $A$ siłą $\vec{F}_{BA}$ o tej samej wartości i kierunku, lecz przeciwnym zwrocie:
+    \[
+        \vec{F}_{BA} = -\vec{F}_{AB}.
+    \]
+    Siły te działają na różne ciała, więc się nie równoważą; ich linia działania łączy środki oddziałujących ciał (silna wersja III zasady).
+\end{enumerate}
+
+\textbf{Zasada zachowania pędu:} Rozważmy układ $N$ punktów materialnych. Pęd całkowity układu wynosi $\vec{P} = \sum_{i=1}^N \vec{p}_i$. Różniczkując po czasie:
+\[
+    \frac{d\vec{P}}{dt} = \sum_{i=1}^N \frac{d\vec{p}_i}{dt} = \sum_{i=1}^N \vec{F}_i^{(w)} = \sum_{i=1}^N \vec{F}_i^{\text{zewn}} + \sum_{i \neq j} \vec{F}_{ji}^{\text{wewn}}.
+\]
+Na mocy III zasady dynamiki siły wewnętrzne znoszą się parami ($\sum_{i \neq j} \vec{F}_{ji}^{\text{wewn}} = \vec{0}$), zatem:
+\[
+    \frac{d\vec{P}}{dt} = \vec{F}^{\text{zewn}}.
+\]
+Jeżeli wypadkowa sił zewnętrznych działających na układ jest równa zero ($\vec{F}^{\text{zewn}} = \vec{0}$), to $\frac{d\vec{P}}{dt} = \vec{0}$, czyli \textbf{pęd całkowity układu izolowanego jest stały w czasie}: $\vec{P} = \text{const}$. Zasada ta zachowuje ważność również w fizyce relatywistycznej i kwantowej, a wynika z jednorodności przestrzeni (niezmienniczości względem przesunięć przestrzennych).
+
+\subsection{Inercjalne i nieinercjalne układy odniesienia. Siły bezwładności.}
+\textbf{Układ inercjalny (IUO)} to układ odniesienia, w którym spełniona jest I zasada dynamiki Newtona — ciało swobodne porusza się w nim ruchem jednostajnym prostoliniowym lub spoczywa. Każdy układ poruszający się względem IUO ruchem postępowym jednostajnym prostoliniowym również jest inercjalny.
+
+\textbf{Układ nieinercjalny (NUO)} doznaje przyspieszenia translacyjnego lub kątowego względem układu inercjalnego. W takim układzie II zasada dynamiki w postaci $\vec{F}_{\text{rzecz}} = m\vec{a}'$ nie jest spełniona, jeśli uwzględnimy wyłącznie oddziaływania fizyczne (siły rzeczywiste). Aby zachować formalny zapis równania ruchu w NUO, wprowadza się \textbf{siły bezwładności}:
+\[
+    m\vec{a}' = \vec{F}_{\text{rzecz}} + \vec{F}_b.
+\]
+Siły bezwładności nie wynikają z oddziaływania z innymi ciałami (nie mają „reakcji” w sensie III zasady dynamiki) i są proporcjonalne do masy $m$ ciała, na które działają.
+
+Dla układu poruszającego się z przyspieszeniem liniowym $\vec{a}_0$ początku układu oraz obracającego się z prędkością kątową $\vec{\omega}$ i przyspieszeniem kątowym $\vec{\varepsilon} = \frac{d\vec{\omega}}{dt}$ względem IUO, siła bezwładności działająca na punkt o masie $m$, położeniu $\vec{r}'$ i prędkości $\vec{v}'$ w NUO ma postać:
+\[
+    \vec{F}_b = -m\vec{a}_0 - m\left(\frac{d\vec{\omega}}{dt} \times \vec{r}'\right) - m\vec{\omega} \times (\vec{\omega} \times \vec{r}') - 2m(\vec{\omega} \times \vec{v}').
+\]
+Poszczególne składniki to:
+\begin{itemize}
+    \item $-m\vec{a}_0$ — siła bezwładności związana z przyspieszeniem postępowym układu,
+    \item $-m(\vec{\varepsilon} \times \vec{r}')$ — siła bezwładności związana ze zmianą wartości lub kierunku $\vec{\omega}$ (azymutalna),
+    \item $-m\vec{\omega} \times (\vec{\omega} \times \vec{r}')$ — \textbf{siła odśrodkowa} (skierowana na zewnątrz od osi obrotu),
+    \item $-2m(\vec{\omega} \times \vec{v}')$ — \textbf{siła Coriolisa}, działająca na ciało poruszające się względem obracającego się układu (odpowiedzialna m.in. za odchylanie wiatrów i prądów morskich na Ziemi oraz wahadło Foucaulta).
+\end{itemize}
+
+\subsection{Praca i energia. Energia kinetyczna i potencjalna. Siły zachowawcze. Zasada zachowania energii mechanicznej.}
+\textbf{Praca} siły $\vec{F}$ wzdłuż drogi między punktami $A$ i $B$ zdefiniowana jest całką krzywoliniową:
+\[
+    W_{AB} = \int_A^B \vec{F} \cdot d\vec{r}.
+\]
+Dla stałej siły i ruchu prostoliniowego przyjmuje postać $W = F\,s\cos\alpha$. Moc chwilowa to tempo wykonywania pracy: $P = \frac{dW}{dt} = \vec{F}\cdot\vec{v}$.
+
+Z II zasady dynamiki wynika \textbf{twierdzenie o energii kinetycznej}:
+\[
+    W_{AB} = \int_A^B m\frac{d\vec{v}}{dt}\cdot\vec{v}\,dt = \int_{v_A}^{v_B} m\vec{v}\cdot d\vec{v} = \frac{1}{2}mv_B^2 - \frac{1}{2}mv_A^2 = E_{k,B} - E_{k,A},
+\]
+gdzie \textbf{energia kinetyczna} punktu materialnego wynosi $E_k = \frac{1}{2}mv^2$.
+
+\textbf{Siła zachowawcza} to taka siła, której praca na dowolnej drodze zamkniętej jest równa zero ($\oint \vec{F}_c \cdot d\vec{r} = 0$), a praca między dwoma punktami nie zależy od kształtu drogi, lecz jedynie od położenia początkowego i końcowego. Wówczas pole sił jest bezwirowe ($\nabla \times \vec{F}_c = \vec{0}$) i można zdefiniować \textbf{energię potencjalną} $E_p(\vec{r})$ przez relację:
+\[
+    \vec{F}_c = -\nabla E_p, \qquad W_{AB}^{(c)} = -\Delta E_p = E_{p,A} - E_{p,B}.
+\]
+Przykłady: siła ciężkości przy powierzchni Ziemi ($E_p = mgh$), siła sprężystości Hooke'a ($E_p = \frac{1}{2}kx^2$), grawitacja newtonowska ($E_p = -\frac{GMm}{r}$). Siły tarcia czy oporu ośrodka są niezachowawcze (dysypatywne).
+
+\textbf{Zasada zachowania energii mechanicznej:} Gdy na układ działają wyłącznie siły zachowawcze (lub praca sił niezachowawczych wynosi zero), całkowita energia mechaniczna $E = E_k + E_p$ jest stała w czasie:
+\[
+    E_{k,A} + E_{p,A} = E_{k,B} + E_{p,B} \implies \Delta(E_k + E_p) = 0.
+\]
+Wiąże się ona z jednorodnością czasu (niezmienniczością praw fizyki względem przesunięć w czasie).
+
+\subsection{Dynamika bryły sztywnej. Zasada zachowania momentu pędu.}
+\textbf{Bryła sztywna} to układ punktów materialnych, w którym odległości między dowolnymi dwiema cząstkami pozostają niezmienne. Dowolny ruch bryły sztywnej można rozłożyć na ruch postępowy wybranego punktu (np. środka masy) oraz ruch obrotowy wokół osi przechodzącej przez ten punkt.
+
+Dla obrotu wokół stałej osi $z$ z prędkością kątową $\omega$ i przyspieszeniem kątowym $\varepsilon = \frac{d\omega}{dt}$:
+\begin{itemize}
+    \item \textbf{Moment bezwładności} względem osi obrotu: $I = \sum_i m_i r_\perp^2 = \int r_\perp^2\,dm$,
+    \item \textbf{Moment siły} względem punktu/osi: $\vec{M} = \vec{r} \times \vec{F}$ (składowa wzdłuż osi $M_z = r_\perp F_\perp$),
+    \item \textbf{II zasada dynamiki dla ruchu obrotowego:} $M_z = I\varepsilon = I\frac{d\omega}{dt}$,
+    \item \textbf{Energia kinetyczna obrotu:} $E_{k,\text{obr}} = \frac{1}{2}I\omega^2$; w ruchu płaskim (np. toczenie bez poślizgu): $E_k = \frac{1}{2}mv_{\text{CM}}^2 + \frac{1}{2}I_{\text{CM}}\omega^2$.
+\end{itemize}
+
+\textbf{Moment pędu} punktu materialnego względem początku układu odniesienia definiujemy jako $\vec{L} = \vec{r} \times \vec{p}$. Różniczkując po czasie:
+\[
+    \frac{d\vec{L}}{dt} = \frac{d\vec{r}}{dt} \times \vec{p} + \vec{r} \times \frac{d\vec{p}}{dt} = \vec{v} \times (m\vec{v}) + \vec{r} \times \vec{F}_w = \vec{0} + \vec{M} = \vec{M}.
+\]
+Dla układu cząstek całkowity moment pędu $\vec{L}_{\text{całk}} = \sum_i \vec{L}_i$ spełnia równanie:
+\[
+    \frac{d\vec{L}_{\text{całk}}}{dt} = \vec{M}^{\text{zewn}},
+\]
+ponieważ momenty sił wewnętrznych (działających wzdłuż prostej łączącej cząstki) znoszą się parami. Gdy wypadkowy moment sił zewnętrznych jest zerowy ($\vec{M}^{\text{zewn}} = \vec{0}$), zachodzi \textbf{zasada zachowania momentu pędu}: $\vec{L}_{\text{całk}} = \text{const}$ (wynika ona z izotropowości przestrzeni).
+
+\subsection{Oscylator harmoniczny i oscylator z tłumieniem oraz ich drgania niewymuszone. Drgania wymuszone i rezonans.}
+\textbf{Oscylator harmoniczny} to układ podlegający liniowej sile zwracającej $F = -kx$ (np. ciężarek na sprężynie). Równanie ruchu ma postać:
+\[
+    \frac{d^2x}{dt^2} + \omega_0^2 x = 0, \qquad \omega_0 = \sqrt{\frac{k}{m}},
+\]
+gdzie $\omega_0$ to częstość kołowa drgań własnych. Rozwiązaniem ogólnym jest:
+\[
+    x(t) = A\cos(\omega_0 t + \varphi_0),
+\]
+gdzie amplituda $A$ i faza początkowa $\varphi_0$ zależą od warunków początkowych. Energia całkowita oscylatora $E = \frac{1}{2}kA^2 = \frac{1}{2}mv_{\max}^2$ jest stała.
+
+\textbf{Oscylator tłumiony (drgania własne z tłumieniem):} Dodajmy siłę oporu proporcjonalną do prędkości $F_t = -b\frac{dx}{dt}$ ($b > 0$). Oznaczając $\gamma = \frac{b}{2m}$ (współczynnik tłumienia), otrzymujemy:
+\[
+    \frac{d^2x}{dt^2} + 2\gamma\frac{dx}{dt} + \omega_0^2 x = 0.
+\]
+Charakter ruchu zależy od relacji $\gamma$ i $\omega_0$:
+\begin{enumerate}
+    \item \textbf{Drgania tłumione słabo ($\gamma < \omega_0$):} $x(t) = A_0 e^{-\gamma t}\cos(\omega t + \varphi_0)$, gdzie $\omega = \sqrt{\omega_0^2 - \gamma^2} < \omega_0$. Amplituda maleje wykładniczo, a energia maleje jak $e^{-2\gamma t}$.
+    \item \textbf{Tłumienie krytyczne ($\gamma = \omega_0$):} $x(t) = (C_1 + C_2 t)e^{-\omega_0 t}$ — najszybszy powrót do równowagi bez oscylacji.
+    \item \textbf{Tłumienie silne / aperiodyczne ($\gamma > \omega_0$):} $x(t) = C_1 e^{r_1 t} + C_2 e^{r_2 t}$ z ujemnymi $r_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$ — powolny, bezoscylacyjny powrót do położenia równowagi.
+\end{enumerate}
+
+\textbf{Drgania wymuszone i rezonans:} Pod wpływem okresowej siły zewnętrznej $F(t) = F_0\cos(\Omega t)$ równanie przyjmuje postać:
+\[
+    \frac{d^2x}{dt^2} + 2\gamma\frac{dx}{dt} + \omega_0^2 x = f_0\cos(\Omega t), \qquad f_0 = \frac{F_0}{m}.
+\]
+Po zaniku stanów przejściowych układ przechodzi w drgania ustalone o częstości wymuszenia $\Omega$:
+\[
+    x(t) = A(\Omega)\cos(\Omega t - \delta), \qquad A(\Omega) = \frac{f_0}{\sqrt{(\omega_0^2 - \Omega^2)^2 + 4\gamma^2\Omega^2}}, \qquad \tan\delta = \frac{2\gamma\Omega}{\omega_0^2 - \Omega^2}.
+\]
+\textbf{Rezonans} występuje, gdy amplituda $A(\Omega)$ osiąga maksimum (dla małego tłumienia w pobliżu $\Omega_{\text{rez}} = \sqrt{\omega_0^2 - 2\gamma^2} \approx \omega_0$; w granicy $\gamma \to 0$ amplituda rośnie nieograniczenie).
+
+% =========================================================================
+% CZĘŚĆ II: FIZYKA TEORETYCZNA
+% =========================================================================
+\section{Fizyka teoretyczna}
+
+\subsection{Funkcja Lagrange'a i równania Lagrange'a na przykładzie oscylatora harmonicznego. Rozwiązania równania Lagrange'a.}
+W mechanice analitycznej stan układu o $s$ stopniach swobody opisujemy za pomocą współrzędnych uogólnionych $q_1, \dots, q_s$ oraz prędkości uogólnionych $\dot{q}_1, \dots, \dot{q}_s$. Dla układów skleronomicznych i zachowawczych \textbf{funkcja Lagrange'a} (lagrangian) definiowana jest jako:
+\[
+    L(q, \dot{q}, t) = T(q, \dot{q}, t) - V(q, t),
+\]
+gdzie $T$ to energia kinetyczna, a $V$ to energia potencjalna. Z zasady najmniejszego działania Hamiltona ($\delta S = \delta \int_{t_1}^{t_2} L\,dt = 0$) wynikają \textbf{równania Eulera--Lagrange'a}:
+\[
+    \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0, \qquad i = 1, \dots, s.
+\]
+
+\textbf{Przykład — jednowymiarowy oscylator harmoniczny:} Niech $q = x$, $T = \frac{1}{2}m\dot{x}^2$ oraz $V = \frac{1}{2}kx^2$. Wówczas:
+\[
+    L(x, \dot{x}) = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2.
+\]
+Obliczamy pochodne cząstkowe:
+\[
+    \frac{\partial L}{\partial \dot{x}} = m\dot{x}, \qquad \frac{\partial L}{\partial x} = -kx.
+\]
+Podstawiając do równania Lagrange'a, otrzymujemy:
+\[
+    \frac{d}{dt}(m\dot{x}) - (-kx) = 0 \implies m\ddot{x} + kx = 0 \iff \ddot{x} + \omega_0^2 x = 0, \quad \omega_0 = \sqrt{\frac{k}{m}}.
+\]
+Równanie charakterystyczne $\lambda^2 + \omega_0^2 = 0$ ma pierwiastki urojone $\lambda_{1,2} = \pm i\omega_0$, co daje rozwiązanie ogólne w postaci rzeczywistej:
+\[
+    x(t) = C_1\cos(\omega_0 t) + C_2\sin(\omega_0 t) = A\cos(\omega_0 t + \varphi_0),
+\]
+gdzie $A = \sqrt{C_1^2 + C_2^2}$ oraz $\tan\varphi_0 = -C_2/C_1$ wyznacza się z warunków początkowych $x(0)$ i $\dot{x}(0)$.
+
+% =========================================================================
+% CZĘŚĆ III: EKONOFIZYKA
+% =========================================================================
+\section{Ekonofizyka}
+
+\subsection{Zasady konstrukcji i analiza portfela papierów wartościowych.}
+W ekonofizyce i nowoczesnej teorii finansów (zapoczątkowanej m.in. przez model Markowitza) \textbf{portfel papierów wartościowych} to wektor wag $\mathbf{w} = (w_1, w_2, \dots, w_N)^T$ określający udział kapitału zainwestowanego w poszczególne aktywa, przy warunku normalizacji $\sum_{i=1}^N w_i = 1$ (w przypadku braku krótkiej sprzedaży dodatkowo $w_i \ge 0$).
+
+Stopę zwrotu $i$-tego waloru w horyzoncie czasowym $\Delta t$ opisuje się zwykle jako zwrot prosty $r_i(t) = \frac{S_i(t+\Delta t) - S_i(t)}{S_i(t)}$ lub logarytmiczny $R_i(t) = \ln\frac{S_i(t+\Delta t)}{S_i(t)}$, gdzie $S_i(t)$ jest ceną aktywa. Zwrot całego portfela w danym okresie jest liniową kombinacją zwrotów składników:
+\[
+    r_p = \sum_{i=1}^N w_i r_i = \mathbf{w}^T \mathbf{r}.
+\]
+
+Oczekiwana stopa zwrotu portfela wynosi:
+\[
+    \mathbb{E}[r_p] = \sum_{i=1}^N w_i \mathbb{E}[r_i] = \mathbf{w}^T \boldsymbol{\mu},
+\]
+zaś miarą ryzyka w ujęciu wariancyjnym jest wariancja zwrotu portfela:
+\[
+    \sigma_p^2 = \operatorname{Var}(r_p) = \sum_{i=1}^N \sum_{j=1}^N w_i w_j \operatorname{Cov}(r_i, r_j) = \mathbf{w}^T \boldsymbol{\Sigma} \mathbf{w},
+\]
+gdzie $\boldsymbol{\Sigma}$ to macierz kowariancji zwrotów ($\Sigma_{ij} = \rho_{ij}\sigma_i\sigma_j$, a $\rho_{ij}$ to współczynnik korelacji liniowej Pearsona). Kluczowym wnioskiem z powyższego wzoru jest \textbf{efekt dywersyfikacji}: gdy aktywa nie są idealnie dodatnio skorelowane ($\rho_{ij} < 1$), włączenie dodatkowych walorów do portfela pozwala obniżyć jego ryzyko $\sigma_p$ bez konieczności rezygnacji z oczekiwanego zysku, gdyż wariancja portfela zależy nie tylko od wariancji poszczególnych aktywów, ale również od ich kowariancji.
+
+\end{document}
