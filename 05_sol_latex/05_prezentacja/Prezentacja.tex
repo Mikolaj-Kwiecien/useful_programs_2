@@ -1,0 +1,159 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsfonts,amsmath,amssymb}
+
+\title[Teoria Quasi-Riemannowska]{Wstęp do Teorii Przestrzeni Quasi-Riemannowskich}
+\subtitle{Struktura geometryczna i zastosowania w fizyce}
+\author{Mikołaj}
+\institute{Wydział matematyki i filologi J.Litewskiego \\ na księżycu}
+\date{\today}
+
+\begin{document}
+
+% 1. Slajd tytułowy
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% 2. Spis treści
+\begin{frame}{Spis treści}
+    \tableofcontents
+\end{frame}
+
+\section{Wprowadzenie}
+
+% 3. Wprowadzenie i motywacja
+\begin{frame}{Wprowadzenie do geometrii pseudo-Riemannowskiej}
+    \begin{block}{Definicja intuicyjna}
+        Przestrzeń quasi-Riemannowska (częściej nazywana \textbf{przestrzenią pseudo-Riemannowską}) to uogólnienie rozmaitości riemmannowskiej, w której tensor metryczny nie musi być dodatnio określony.
+    \end{block}
+    
+    Kluczowe cechy strukturalne:
+    \begin{itemize}
+        \item Gładka rozmaitość $M$ wyposażona w pole wektorowe symetrycznego, niezdegenerowanego tensora dwuliniowego (metryki) $g$.
+        \item Sygnatura metryki ma postać $(p, q)$, gdzie $p$ oznacza liczbę wymiarów przestrzennych, a $q$ czasowych.
+    \end{itemize}
+\end{frame}
+
+\section{Struktura Matematyczna}
+
+% 4. Tensor metryczny i sygnatura (Bloki)
+\begin{frame}{Tensor metryczny i sygnatura}
+    \begin{alertblock}{Różnica względem geometrii Riemanna}
+        W klasycznej geometrii Riemanna metryka jest dodatnio określona ($\text{det}(g) > 0$). W teorii quasi-riemannowskiej dopuszczamy wektory o zerowej długości (wektory zerowe / światłopodobne).
+    \end{alertblock}
+
+    \begin{exampleblock}{Przykład fizyczny (Ogólna Teoria Względności)}
+        W czasoprzestrzeni Minkowskiego i ogólnej relatywistyce sygnatura wynosi $(3,1)$ lub $(-{,}+{,}+{,+})$:
+        \begin{equation}
+            ds^2 = -c^2 dt^2 + dx^2 + dy^2 + dz^2
+        \end{equation}
+    \end{exampleblock}
+\end{frame}
+
+% 5. Pochodna kowariantna i krzywizna (Wzory)
+\begin{frame}{Krzywizna i połączenie Levi-Civity}
+    Podobnie jak w klasycznej geodezji, na rozmaitości pseudo-riemannowskiej definiujemy unikalne torsyjnie wolne połączenie kompatybilne z metryką:
+    
+    \begin{enumerate}
+        \item Symbol Christoffela drugiego rodzaju:
+        \begin{equation}
+            \Gamma^\mu_{\alpha\beta} = \frac{1}{2} g^{\mu\nu} \left( \frac{\partial g_{\alpha\nu}}{\partial x^\beta} + \frac{\partial g_{\beta\nu}}{\partial x^\alpha} - \frac{\partial g_{\alpha\beta}}{\partial x^\nu} \right)
+        \end{equation}
+        \item Tensor krzywizny Riemanna:
+        \begin{equation}
+            R^\sigma_{\mu\nu\lambda} = \frac{\partial \Gamma^\sigma_{\mu\lambda}}{\partial x^\nu} - \frac{\partial \Gamma^\sigma_{\mu\nu}}{\partial x^\lambda} + \Gamma^\sigma_{\nu\rho}\Gamma^\rho_{\mu\lambda} - \Gamma^\sigma_{\lambda\rho}\Gamma^\rho_{\mu\nu}
+        \end{equation}
+    \end{enumerate}
+\end{frame}
+
+\section{Zastosowania w Fizyce}
+
+% 6. Układ dwukolumnowy (Zastosowania)
+\begin{frame}{Zastosowania w fizyce teoretycznej}
+    \begin{columns}
+        \column{0.48\textwidth}
+        \textbf{Fizyka relatywistyczna}
+        \begin{itemize}
+            \item Opis czasoprzestrzeni w OTW (ogólnej teorii względności).
+            \item Badanie horyzontów zdarzeń w czarnych dziurach (metryka Schwarzschilda, Kerra).
+            \item Dynamika pól grawitacyjnych.
+        \end{itemize}
+        
+        \column{0.48\textwidth}
+        \textbf{Teorie wyższych wymiarów}
+        \begin{itemize}
+            \item Przestrzenie anty-de Sittera ($\text{AdS}$) oraz de Sittera ($\text{dS}$).
+            \item Modele kosmologiczne z wieloma wymiarami czasoprzestrzennymi.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% 7. Równania polowe Einsteina
+\begin{frame}{Równania polowe jako konsekwencja geometryczna}
+    Dynamika geometrii quasi-riemannowskiej jest opisana przez równania Einsteina z członem kosmologicznym $\Lambda$:
+    
+    \begin{equation}
+        R_{\mu\nu} - \frac{1}{2} g_{\mu\nu} R + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}
+    \end{equation}
+    
+    Gdzie poszczególne elementy oznaczają:
+    \begin{itemize}
+        \item $R_{\mu\nu}$ – tensor Ricci obkurczony z tensora Riemanna,
+        \item $R$ – skalarna krzywizna przestrzeni,
+        \item $T_{\mu\nu}$ – tensor energii-pędu materii.
+    \end{itemize}
+\end{frame}
+
+\section{Własności Topologiczne}
+
+% 8. Klasyfikacja wektorów
+\begin{frame}{Klasyfikacja wektorów w przestrzeni pseudo-riemannowskiej}
+    W przeciwieństwie do przestrzeni z metryką dodatnio określoną, wektory $v \in T_p M$ dzielimy na trzy kategorie ze względu na znak iloczynu skalarnego $g(v,v)$:
+    
+    \begin{block}{Podział przestrzeni stycznej}
+        \begin{itemize}
+            \item \textbf{Wektory czasopodobne} ($g(v,v) < 0$): reprezentują trajektorie ciał mających masę spoczynkową.
+            \item \textbf{Wektory światłopodobne / zerowe} ($g(v,v) = 0$): tory rozchodzenia się promieni światła (fotonów).
+            \item \textbf{Wektory przestrzennopodobne} ($g(v,v) > 0$): kierunki czysto przestrzenne.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% 9. Geodezyjne
+\begin{frame}{Równanie geodezyjnej}
+    Najkrótsze (lub ekstremalne) linie w przestrzeni quasi-riemannowskiej, po których poruszają się swobodne cząstki testowe, spełniają równanie geodezyjnej:
+    
+    \begin{equation}
+        \frac{d^2 x^\mu}{d\tau^2} + \Gamma^\mu_{\alpha\beta} \frac{dx^\alpha}{d\tau} \frac{dx^\beta}{d\tau} = 0
+    \end{equation}
+    
+    \begin{itemize}
+        \item $\tau$ oznacza czas własny cząstki (w przypadku trajektorii czasopodobnych),
+        \item Równanie to stanowi nieliniowy układ równań różniczkowych zwyczajnych drugiego rzędu.
+    \end{itemize}
+\end{frame}
+
+\section{Podsumowanie}
+
+% 10. Podsumowanie
+\begin{frame}{Podsumowanie i perspektywy}
+    \begin{block}{Wnioski końcowe}
+        \begin{enumerate}
+            \item Geometria pseudo-riemannowska (quasi-riemannowska) stanowi fundamentalny język współczesnej fizyki grawitacji.
+            \item Rezygnacja z dodatniej określoności metryki pozwala na naturalny opis relatywistycznej przyczyny i skutku.
+            \item Narzędzia te są kluczowe w poszukiwaniu teorii kwantowej grawitacji i unifikacji oddziaływań.
+        \end{enumerate}
+    \end{block}
+    
+    \begin{center}
+        \textbf{Dziękuję za uwagę!}
+    \end{center}
+\end{frame}
+
+\end{document}
