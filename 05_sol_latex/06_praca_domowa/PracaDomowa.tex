@@ -1,0 +1,442 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{hyperref}
+
+\definecolor{accent}{RGB}{25, 75, 130}
+\definecolor{headerbg}{RGB}{238, 243, 250}
+\definecolor{taskbg}{RGB}{248, 249, 251}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\newcommand{\zadanie}[2]{%
+    \vspace{10pt}
+    \noindent\colorbox{taskbg}{%
+        \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+            \textbf{\color{accent}Zadanie #1.} #2
+        }%
+    }
+    \vspace{4pt}
+}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries\color{accent} PRACA DOMOWA: ALGEBRA -- LISTA 1 (LOGIKA)}\\[4pt]
+    {\normalsize I rok Fizyki (tok A) $\cdot$ Opracowanie rozwiązań zadań z listy dr. hab. Dariusza Grecha}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+W niniejszym opracowaniu przyjęto standardowe oznaczenia wartości logicznych: $1$ oznacza prawdę, a $0$ -- fałsz. Zamiast tyldy ($\sim$) w zapisie formalnym stosujemy zamiennie klasyczny symbol negacji $\neg$, zachowując pełną równoważność znaczeniową z treścią listy.
+
+% =========================================================================
+% ZADANIE 1
+% =========================================================================
+\zadanie{1}{Udowodnij, że następujące zdania są tautologiami i podaj ich nazwy:\\
+(a) $p \wedge (q \wedge r) \Leftrightarrow (p \wedge q) \wedge r$ \hspace{1.5cm}
+(b) $p \vee (q \vee r) \Leftrightarrow (p \vee q) \vee r$\\
+(c) $p \wedge (q \vee r) \Leftrightarrow (p \wedge q) \vee (p \wedge r)$ \hspace{0.75cm}
+(d) $p \vee (q \wedge r) \Leftrightarrow (p \vee q) \wedge (p \vee r)$\\
+(e) $\neg(p \wedge q) \Leftrightarrow (\neg p) \vee (\neg q)$ \hspace{1.35cm}
+(f) $\neg(p \vee q) \Leftrightarrow (\neg p) \wedge (\neg q)$\\
+(g) $(\neg p \Rightarrow \neg q) \Leftrightarrow (q \Rightarrow p)$ \hspace{1.35cm}
+(h) $\neg(p \Rightarrow q) \Leftrightarrow (p \wedge (\neg q))$}
+
+\textbf{Rozwiązanie:}
+
+Aby udowodnić, że podane formuły są tautologiami, wykażemy metodą zero-jedynkową (tabel prawdy), że dla każdego możliwego wartościowania zmiennych zdaniowych przyjmują one wartość logiczną $1$.
+
+\textbf{Podpunkty (a)--(d):} Prawa łączności i rozdzielności (8 kombinacji wartości logicznych dla $p, q, r$).
+\begin{itemize}
+    \item \textbf{(a) Prawo łączności koniunkcji:} $p \wedge (q \wedge r) \Leftrightarrow (p \wedge q) \wedge r$
+    \item \textbf{(b) Prawo łączności alternatywy:} $p \vee (q \vee r) \Leftrightarrow (p \vee q) \vee r$
+    \item \textbf{(c) Prawo rozdzielności koniunkcji względem alternatywy:} $p \wedge (q \vee r) \Leftrightarrow (p \wedge q) \vee (p \wedge r)$
+    \item \textbf{(d) Prawo rozdzielności alternatywy względem koniunkcji:} $p \vee (q \wedge r) \Leftrightarrow (p \vee q) \wedge (p \vee r)$
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{ccc|cc|c|cc|c}
+\toprule
+\rowcolor{headerbg}
+$p$ & $q$ & $r$ & $p \wedge (q \wedge r)$ & $(p \wedge q) \wedge r$ & \textbf{(a)} & $p \vee (q \vee r)$ & $(p \vee q) \vee r$ & \textbf{(b)} \\
+\midrule
+0 & 0 & 0 & 0 & 0 & \textbf{1} & 0 & 0 & \textbf{1} \\
+0 & 0 & 1 & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+0 & 1 & 0 & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+0 & 1 & 1 & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 0 & 0 & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 0 & 1 & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 1 & 0 & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 1 & 1 & 1 & 1 & \textbf{1} & 1 & 1 & \textbf{1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{ccc|cc|c|cc|c}
+\toprule
+\rowcolor{headerbg}
+$p$ & $q$ & $r$ & $p \wedge (q \vee r)$ & $(p \wedge q) \vee (p \wedge r)$ & \textbf{(c)} & $p \vee (q \wedge r)$ & $(p \vee q) \wedge (p \vee r)$ & \textbf{(d)} \\
+\midrule
+0 & 0 & 0 & 0 & 0 & \textbf{1} & 0 & 0 & \textbf{1} \\
+0 & 0 & 1 & 0 & 0 & \textbf{1} & 0 & 0 & \textbf{1} \\
+0 & 1 & 0 & 0 & 0 & \textbf{1} & 0 & 0 & \textbf{1} \\
+0 & 1 & 1 & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 0 & 0 & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 0 & 1 & 1 & 1 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 1 & 0 & 1 & 1 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 1 & 1 & 1 & 1 & \textbf{1} & 1 & 1 & \textbf{1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Podpunkty (e)--(h):} Prawa De Morgana, transpozycji oraz zaprzeczenia implikacji (4 kombinacje dla $p, q$).
+\begin{itemize}
+    \item \textbf{(e) Pierwsze prawo De Morgana (zaprzeczenie koniunkcji):} $\neg(p \wedge q) \Leftrightarrow (\neg p) \vee (\neg q)$
+    \item \textbf{(f) Drugie prawo De Morgana (zaprzeczenie alternatywy):} $\neg(p \vee q) \Leftrightarrow (\neg p) \wedge (\neg q)$
+    \item \textbf{(g) Prawo transpozycji (kontrapozycji):} $(\neg p \Rightarrow \neg q) \Leftrightarrow (q \Rightarrow p)$
+    \item \textbf{(h) Prawo zaprzeczenia implikacji:} $\neg(p \Rightarrow q) \Leftrightarrow (p \wedge (\neg q))$
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{cc|cc|c|cc|c|cc|c|cc|c}
+\toprule
+\rowcolor{headerbg}
+$p$ & $q$ & $\neg(p \wedge q)$ & $\neg p \vee \neg q$ & \textbf{(e)} & $\neg(p \vee q)$ & $\neg p \wedge \neg q$ & \textbf{(f)} & $\neg p \Rightarrow \neg q$ & $q \Rightarrow p$ & \textbf{(g)} & $\neg(p \Rightarrow q)$ & $p \wedge \neg q$ & \textbf{(h)} \\
+\midrule
+0 & 0 & 1 & 1 & \textbf{1} & 1 & 1 & \textbf{1} & 1 & 1 & \textbf{1} & 0 & 0 & \textbf{1} \\
+0 & 1 & 1 & 1 & \textbf{1} & 0 & 0 & \textbf{1} & 0 & 0 & \textbf{1} & 0 & 0 & \textbf{1} \\
+1 & 0 & 1 & 1 & \textbf{1} & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} & 1 & 1 & \textbf{1} \\
+1 & 1 & 0 & 0 & \textbf{1} & 0 & 0 & \textbf{1} & 1 & 1 & \textbf{1} & 0 & 0 & \textbf{1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We wszystkich kolumnach wynikowych otrzymaliśmy same jedynki, co kończy dowód, że zdania (a)--(h) są tautologiami.
+
+% =========================================================================
+% ZADANIE 2
+% =========================================================================
+\zadanie{2}{Udowodnij, że implikacja nie jest operacją łączną (tzn. nie zawsze prawdziwe jest zdanie $((p \Rightarrow q) \Rightarrow r) \Leftrightarrow (p \Rightarrow (q \Rightarrow r))$).}
+
+\textbf{Rozwiązanie:}
+
+Aby wykazać, że równoważność $((p \Rightarrow q) \Rightarrow r) \Leftrightarrow (p \Rightarrow (q \Rightarrow r))$ nie jest tautologią, wystarczy wskazać jeden kontrprzykład -- takie wartościowanie zmiennych $p, q, r$, dla którego lewa i prawa strona równoważności przyjmują różne wartości logiczne.
+
+Przyjmijmy wartościowanie: $p = 0$, $q = 0$, $r = 0$.
+\begin{enumerate}
+    \item \textbf{Lewa strona równoważności:}
+    \[
+        (p \Rightarrow q) \Rightarrow r \equiv (0 \Rightarrow 0) \Rightarrow 0 \equiv 1 \Rightarrow 0 \equiv 0
+    \]
+    \item \textbf{Prawa strona równoważności:}
+    \[
+        p \Rightarrow (q \Rightarrow r) \equiv 0 \Rightarrow (0 \Rightarrow 0) \equiv 0 \Rightarrow 1 \equiv 1
+    \]
+\end{enumerate}
+Zatem dla $p = q = r = 0$ otrzymujemy $0 \Leftrightarrow 1$, co daje wartość logiczną $0$ (fałsz). Oznacza to, że implikacja nie jest operacją łączną. (Kontrprzykładem jest również trójka $p = 0, q = 1, r = 0$).
+
+% =========================================================================
+% ZADANIE 3
+% =========================================================================
+\zadanie{3}{Zaprzeczenie równoważności jest operacją logiczną zwaną alternatywą wykluczającą. Podaj definicję tej operacji przy pomocy tabeli wartości logicznych. Sprawdź, czy alternatywa wykluczająca jest operacją łączną.}
+
+\textbf{Rozwiązanie:}
+
+Oznaczmy alternatywę wykluczającą symbolem $\underline{\vee}$ (często zapisywaną również jako $\oplus$). Z definicji zachodzi:
+\[
+    p \underline{\vee} q \stackrel{\text{def}}{\Longleftrightarrow} \neg(p \Leftrightarrow q)
+\]
+Zdanie $p \underline{\vee} q$ jest prawdziwe wtedy i tylko wtedy, gdy zdania $p$ i $q$ mają różne wartości logiczne.
+
+\begin{center}
+\begin{tabular}{cc|c|c}
+\toprule
+\rowcolor{headerbg}
+$p$ & $q$ & $p \Leftrightarrow q$ & $p \underline{\vee} q \equiv \neg(p \Leftrightarrow q)$ \\
+\midrule
+0 & 0 & 1 & \textbf{0} \\
+0 & 1 & 0 & \textbf{1} \\
+1 & 0 & 0 & \textbf{1} \\
+1 & 1 & 1 & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Sprawdzenie łączności alternatywy wykluczającej:}
+
+Sprawdzamy, czy formuła $(p \underline{\vee} q) \underline{\vee} r \Leftrightarrow p \underline{\vee} (q \underline{\vee} r)$ jest tautologią:
+
+\begin{center}
+\begin{tabular}{ccc|cc|cc|c}
+\toprule
+\rowcolor{headerbg}
+$p$ & $q$ & $r$ & $p \underline{\vee} q$ & $(p \underline{\vee} q) \underline{\vee} r$ & $q \underline{\vee} r$ & $p \underline{\vee} (q \underline{\vee} r)$ & $(p \underline{\vee} q) \underline{\vee} r \Leftrightarrow p \underline{\vee} (q \underline{\vee} r)$ \\
+\midrule
+0 & 0 & 0 & 0 & 0 & 0 & 0 & \textbf{1} \\
+0 & 0 & 1 & 0 & 1 & 1 & 1 & \textbf{1} \\
+0 & 1 & 0 & 1 & 1 & 1 & 1 & \textbf{1} \\
+0 & 1 & 1 & 1 & 0 & 0 & 0 & \textbf{1} \\
+1 & 0 & 0 & 1 & 1 & 0 & 1 & \textbf{1} \\
+1 & 0 & 1 & 1 & 0 & 1 & 0 & \textbf{1} \\
+1 & 1 & 0 & 0 & 0 & 1 & 0 & \textbf{1} \\
+1 & 1 & 1 & 0 & 1 & 0 & 1 & \textbf{1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Oba złożenia przyjmują wartość $1$ dokładnie wtedy, gdy nieparzysta liczba zmiennych spośród $p, q, r$ jest prawdziwa. Równoważność jest zawsze prawdziwa, więc \textbf{alternatywa wykluczająca jest operacją łączną}.
+
+% =========================================================================
+% ZADANIE 4
+% =========================================================================
+\zadanie{4}{Korzystając z metody dowodu nie wprost wykaż, że suma liczby wymiernej i niewymiernej jest niewymierna.}
+
+\textbf{Rozwiązanie:}
+
+\textbf{Założenia:} Niech $x \in \mathbb{Q}$ (liczba wymierna) oraz $y \in \mathbb{R} \setminus \mathbb{Q}$ (liczba niewymierna).\\
+\textbf{Teza:} Suma $x + y$ jest liczbą niewymierną, tzn. $x + y \in \mathbb{R} \setminus \mathbb{Q}$.
+
+\textbf{Dowód (nie wprost):}
+\begin{enumerate}
+    \item Przypuśćmy wbrew tezie, że suma $s = x + y$ jest liczbą wymierną, czyli $s \in \mathbb{Q}$.
+    \item Z definicji liczb wymiernych istnieją takie liczby całkowite $a, b, c, d \in \mathbb{Z}$ (przy czym $b \neq 0$ oraz $d \neq 0$), że:
+    \[
+        x = \frac{a}{b} \quad \text{oraz} \quad s = \frac{c}{d}
+    \]
+    \item Wyznaczmy liczbę $y$ z równania $s = x + y$:
+    \[
+        y = s - x = \frac{c}{d} - \frac{a}{b} = \frac{cb - ad}{bd}
+    \]
+    \item Ponieważ zbiór liczb całkowitych $\mathbb{Z}$ jest zamknięty ze względu na mnożenie i odejmowanie, licznik $cb - ad$ jest liczbą całkowitą. Ponadto mianownik $bd$ jest liczbą całkowitą różną od zera (gdyż $b \neq 0$ i $d \neq 0$).
+    \item Wynika stąd, że $y$ daje się przedstawić jako iloraz dwóch liczb całkowitych o niezerowym mianowniku, zatem $y \in \mathbb{Q}$.
+    \item Otrzymaliśmy sprzeczność z założeniem, że $y$ jest liczbą niewymierną ($y \in \mathbb{R} \setminus \mathbb{Q}$).
+\end{enumerate}
+Wobec uzyskanej sprzeczności nasze przypuszczenie było fałszywe, co dowodzi, że suma $x + y$ jest liczbą niewymierną. $\blacksquare$
+
+% =========================================================================
+% ZADANIE 5
+% =========================================================================
+\zadanie{5}{Sprawdź wartość logiczną następującego zdania złożonego w zależności od wartości logicznych zdań $\alpha$ i $\beta$:
+\[
+    \Phi_n = (( \dots ((\alpha \Rightarrow \beta) \Rightarrow \alpha) \Rightarrow \alpha) \Rightarrow \dots ) \Rightarrow \alpha
+\]}
+
+\textbf{Rozwiązanie:}
+
+Niech $n \ge 1$ oznacza liczbę wystąpień implikacji prowadzących do końcowego $\alpha$ (czyli długość łańcucha zagnieżdżeń po wyrażeniu $\alpha \Rightarrow \beta$). Zdefiniujmy ciąg zdań rekurencyjnie:
+\begin{align*}
+    \Phi_0 &= (\alpha \Rightarrow \beta) \\
+    \Phi_1 &= (\alpha \Rightarrow \beta) \Rightarrow \alpha \\
+    \Phi_2 &= ((\alpha \Rightarrow \beta) \Rightarrow \alpha) \Rightarrow \alpha \\
+    &\;\;\vdots \\
+    \Phi_n &= \Phi_{n-1} \Rightarrow \alpha \quad \text{dla } n \ge 1
+\end{align*}
+
+Przeanalizujmy wartość logiczną wyrażenia w zależności od wartości $\alpha$ i $\beta$:
+
+\begin{itemize}
+    \item \textbf{Przypadek 1: $\alpha = 1$.}\\
+    Skoro następnik implikacji $\Phi_n = \Phi_{n-1} \Rightarrow \alpha$ jest równy $1$, to niezależnie od wartości poprzednika $\Phi_{n-1}$ oraz niezależnie od wartości $\beta$ i liczby kroków $n \ge 1$, cała implikacja ma wartość $1$:
+    \[
+        \Phi_n = (\Phi_{n-1} \Rightarrow 1) = 1 \quad \text{dla każdego } n \ge 1.
+    \]
+
+    \item \textbf{Przypadek 2: $\alpha = 0$.}\\
+    Wówczas dla dowolnego zdania $X$ zachodzi $(X \Rightarrow 0) \equiv \neg X$. Zatem każdy kolejny krok neguje wynik poprzedniego kroku:
+    \begin{align*}
+        \Phi_0 &= (0 \Rightarrow \beta) = 1 \quad (\text{niezależnie od } \beta) \\
+        \Phi_1 &= \Phi_0 \Rightarrow 0 = 1 \Rightarrow 0 = 0 \\
+        \Phi_2 &= \Phi_1 \Rightarrow 0 = 0 \Rightarrow 0 = 1 \\
+        \Phi_3 &= \Phi_2 \Rightarrow 0 = 1 \Rightarrow 0 = 0
+    \end{align*}
+    Widzimy, że dla $\alpha = 0$ wartość $\Phi_n$ zależy od parzystości liczby $n$:
+    \[
+        \Phi_n = \begin{cases} 0, & \text{gdy } n \text{ jest nieparzyste}, \\ 1, & \text{gdy } n \text{ jest parzyste}. \end{cases}
+    \]
+\end{itemize}
+
+\textbf{Podsumowanie:} Wartość logiczna zdania $\Phi_n$ (dla $n \ge 1$ dodatkowych implikacji) w ogóle \textbf{nie zależy od wartości logicznej zdania $\beta$}:
+\begin{itemize}
+    \item Jeśli $n$ jest \textbf{parzyste} ($n = 2, 4, 6, \dots$), to zdanie $\Phi_n$ jest \textbf{tautologią} (zawsze ma wartość $1$, niezależnie od $\alpha$ i $\beta$).
+    \item Jeśli $n$ jest \textbf{nieparzyste} ($n = 1, 3, 5, \dots$), to wartość zdania $\Phi_n$ jest równa wartości logicznej zdania $\alpha$ ($\Phi_n \Leftrightarrow \alpha$).
+\end{itemize}
+
+% =========================================================================
+% ZADANIE 6
+% =========================================================================
+\zadanie{6}{Sprawdź poprawność reguł dowodzenia (kreska oddziela założenie od tezy, zaś ,,$,$'' jest koniunkcją):\\
+1) $\dfrac{\alpha, \; \alpha \Rightarrow \beta}{\beta}$ \hspace{0.7cm}
+2) $\dfrac{\alpha \Leftrightarrow \beta, \; \beta \Rightarrow \gamma}{\alpha \Rightarrow \gamma}$ \hspace{0.7cm}
+3) $\dfrac{\alpha \Rightarrow \beta, \; \alpha \Rightarrow \gamma}{\alpha \Rightarrow (\beta \wedge \gamma)}$ \hspace{0.7cm}
+4) $\dfrac{\alpha \Rightarrow \beta, \; \delta \Rightarrow \gamma}{\alpha \wedge \delta \Rightarrow \beta \wedge \gamma}$\\[6pt]
+5) $\dfrac{\alpha \Rightarrow \beta, \; \delta \Rightarrow \gamma}{\alpha \vee \delta \Rightarrow \beta \vee \gamma}$ \hspace{0.5cm}
+6) $\dfrac{\alpha}{\beta \Rightarrow \alpha}$ \hspace{0.7cm}
+7) $\dfrac{\alpha \Rightarrow \neg\beta, \; \alpha \Rightarrow \beta}{\neg\alpha}$ \hspace{0.7cm}
+8) $\dfrac{\neg\alpha \Rightarrow \alpha}{\alpha}$}
+
+\textbf{Rozwiązanie:}
+
+Reguła wnioskowania $\dfrac{P_1, P_2, \dots, P_k}{W}$ jest \textbf{poprawna} (niezawodna) wtedy i tylko wtedy, gdy implikacja $(P_1 \wedge P_2 \wedge \dots \wedge P_k) \Rightarrow W$ jest tautologią (tzn. nie istnieje sytuacja, w której wszystkie przesłanki są prawdziwe, a wniosek jest fałszywy).
+
+\begin{enumerate}
+    \item \textbf{Reguła odrywania (Modus Ponens):} $[\alpha \wedge (\alpha \Rightarrow \beta)] \Rightarrow \beta$.\\
+    Przypuśćmy nie wprost, że wniosek jest fałszywy: $\beta = 0$, a przesłanki są prawdziwe: $\alpha = 1$ oraz $(\alpha \Rightarrow \beta) = 1$. Wtedy $(1 \Rightarrow 0) = 0 \neq 1$ -- sprzeczność. \textbf{Reguła poprawna.}
+
+    \item \textbf{Reguła sylogizmu / przechodniości:} $[(\alpha \Leftrightarrow \beta) \wedge (\beta \Rightarrow \gamma)] \Rightarrow (\alpha \Rightarrow \gamma)$.\\
+    Przypuśćmy, że wniosek $(\alpha \Rightarrow \gamma) = 0$. Wtedy musi być $\alpha = 1$ oraz $\gamma = 0$. Z prawdziwości pierwszej przesłanki $(\alpha \Leftrightarrow \beta) = 1$ przy $\alpha = 1$ wynika $\beta = 1$. Wówczas druga przesłanka $(\beta \Rightarrow \gamma)$ przyjmuje postać $(1 \Rightarrow 0) = 0$, co przeczy jej prawdziwości. \textbf{Reguła poprawna.}
+
+    \item \textbf{Reguła łączenia następników:} $[(\alpha \Rightarrow \beta) \wedge (\alpha \Rightarrow \gamma)] \Rightarrow [\alpha \Rightarrow (\beta \wedge \gamma)]$.\\
+    Przypuśćmy, że wniosek $\alpha \Rightarrow (\beta \wedge \gamma)$ jest fałszywy. Wtedy $\alpha = 1$ oraz $(\beta \wedge \gamma) = 0$, co oznacza, że $\beta = 0$ lub $\gamma = 0$. Jeśli $\beta = 0$, to pierwsza przesłanka $(\alpha \Rightarrow \beta) = (1 \Rightarrow 0) = 0$. Jeśli $\gamma = 0$, to druga przesłanka $(\alpha \Rightarrow \gamma) = (1 \Rightarrow 0) = 0$. W obu przypadkach nie mogą być spełnione obie przesłanki naraz. \textbf{Reguła poprawna.}
+
+    \item \textbf{Reguła mnożenia implikacji stronami:} $[(\alpha \Rightarrow \beta) \wedge (\delta \Rightarrow \gamma)] \Rightarrow [(\alpha \wedge \delta) \Rightarrow (\beta \wedge \gamma)]$.\\
+    Przypuśćmy, że wniosek jest fałszywy: $(\alpha \wedge \delta) = 1$ (czyli $\alpha = 1$ i $\delta = 1$) oraz $(\beta \wedge \gamma) = 0$ (czyli $\beta = 0$ lub $\gamma = 0$). Gdy $\beta = 0$, fałszywa jest przesłanka $\alpha \Rightarrow \beta$ ($1 \Rightarrow 0$). Gdy $\gamma = 0$, fałszywa jest przesłanka $\delta \Rightarrow \gamma$ ($1 \Rightarrow 0$). Sprzeczność. \textbf{Reguła poprawna.}
+
+    \item \textbf{Reguła dodawania implikacji stronami:} $[(\alpha \Rightarrow \beta) \wedge (\delta \Rightarrow \gamma)] \Rightarrow [(\alpha \vee \delta) \Rightarrow (\beta \vee \gamma)]$.\\
+    Przypuśćmy, że wniosek jest fałszywy: $(\alpha \vee \delta) = 1$ oraz $(\beta \vee \gamma) = 0$. Z drugiego warunku mamy $\beta = 0$ i $\gamma = 0$. Z pierwszego warunku wiemy, że $\alpha = 1$ lub $\delta = 1$. Jeśli $\alpha = 1$, to $(\alpha \Rightarrow \beta) = (1 \Rightarrow 0) = 0$. Jeśli $\delta = 1$, to $(\delta \Rightarrow \gamma) = (1 \Rightarrow 0) = 0$. Sprzeczność. \textbf{Reguła poprawna.}
+
+    \item \textbf{Reguła poprzedzania (osłabiania):} $\alpha \Rightarrow (\beta \Rightarrow \alpha)$.\\
+    Przypuśćmy, że wniosek $(\beta \Rightarrow \alpha) = 0$. Musi wtedy zachodzić $\beta = 1$ oraz $\alpha = 0$, co jest sprzeczne z przesłanką $\alpha = 1$. \textbf{Reguła poprawna.}
+
+    \item \textbf{Prawo redukcji do absurdu (nie wprost):} $[(\alpha \Rightarrow \neg\beta) \wedge (\alpha \Rightarrow \beta)] \Rightarrow \neg\alpha$.\\
+    Przypuśćmy, że wniosek $\neg\alpha = 0$, czyli $\alpha = 1$. Wtedy obie przesłanki upraszczają się do $(1 \Rightarrow \neg\beta) \equiv \neg\beta$ oraz $(1 \Rightarrow \beta) \equiv \beta$. Zdania $\beta$ i $\neg\beta$ nie mogą być jednocześnie prawdziwe. Sprzeczność. \textbf{Reguła poprawna.}
+
+    \item \textbf{Prawo Claviusa (Consequentia Mirabilis):} $(\neg\alpha \Rightarrow \alpha) \Rightarrow \alpha$.\\
+    Przypuśćmy, że wniosek $\alpha = 0$. Wtedy $\neg\alpha = 1$, więc przesłanka przyjmuje postać $(1 \Rightarrow 0) = 0$, co przeczy jej prawdziwości. \textbf{Reguła poprawna.}
+\end{enumerate}
+
+Wszystkie osiem reguł z Zadania 6 to \textbf{poprawne reguły wnioskowania} (tautologie rachunku zdań).
+
+% =========================================================================
+% ZADANIE 7
+% =========================================================================
+\zadanie{7}{Sprawdź, czy prawdziwe (poprawne) są poniższe reguły wnioskowania:\\
+1) $\dfrac{\alpha \Rightarrow \beta, \; \neg\alpha \Rightarrow \beta}{\beta}$ \hspace{1.2cm}
+2) $\dfrac{(\alpha \vee \beta) \Rightarrow \gamma}{\alpha \Rightarrow \gamma}$ \hspace{1.2cm}
+3) $\dfrac{\neg(\alpha \Rightarrow \beta)}{\alpha}$ \hspace{1.2cm}
+4) $\dfrac{\neg(\alpha \Rightarrow \beta)}{\neg\beta}$}
+
+\textbf{Rozwiązanie:}
+
+\begin{enumerate}
+    \item \textbf{Reguła 1 (dowód przez rozpatrzenie przypadków):} $[(\alpha \Rightarrow \beta) \wedge (\neg\alpha \Rightarrow \beta)] \Rightarrow \beta$.\\
+    Przypuśćmy nie wprost, że wniosek $\beta = 0$. Wówczas dla dowolnego $\alpha \in \{0, 1\}$:
+    \begin{itemize}
+        \item Jeśli $\alpha = 1$, to pierwsza przesłanka $(\alpha \Rightarrow \beta) = (1 \Rightarrow 0) = 0$.
+        \item Jeśli $\alpha = 0$, to $\neg\alpha = 1$, więc druga przesłanka $(\neg\alpha \Rightarrow \beta) = (1 \Rightarrow 0) = 0$.
+    \end{itemize}
+    Nie istnieje wartościowanie, przy którym obie przesłanki są prawdziwe, a wniosek jest fałszywy. \textbf{Reguła jest prawdziwa (poprawna).}
+
+    \item \textbf{Reguła 2:} $[(\alpha \vee \beta) \Rightarrow \gamma] \Rightarrow (\alpha \Rightarrow \gamma)$.\\
+    Przypuśćmy, że wniosek $(\alpha \Rightarrow \gamma) = 0$. Wtedy $\alpha = 1$ oraz $\gamma = 0$. Skoro $\alpha = 1$, to alternatywa $(\alpha \vee \beta) = (1 \vee \beta) = 1$. Wówczas przesłanka przyjmuje wartość $[(\alpha \vee \beta) \Rightarrow \gamma] = (1 \Rightarrow 0) = 0$. Sprzeczność z prawdziwością przesłanki. \textbf{Reguła jest prawdziwa (poprawna).}
+
+    \item \textbf{Reguła 3:} $\neg(\alpha \Rightarrow \beta) \Rightarrow \alpha$.\\
+    Z prawa zaprzeczenia implikacji (Zadanie 1h) wiemy, że $\neg(\alpha \Rightarrow \beta) \Leftrightarrow (\alpha \wedge \neg\beta)$. Jeżeli przesłanka $\neg(\alpha \Rightarrow \beta)$ jest prawdziwa, to prawdziwa jest koniunkcja $\alpha \wedge \neg\beta$, a zatem musi być $\alpha = 1$. \textbf{Reguła jest prawdziwa (poprawna).}
+
+    \item \textbf{Reguła 4:} $\neg(\alpha \Rightarrow \beta) \Rightarrow \neg\beta$.\\
+    Analogicznie, z równoważności $\neg(\alpha \Rightarrow \beta) \Leftrightarrow (\alpha \wedge \neg\beta)$ wynika, że gdy przesłanka jest prawdziwa, prawdziwy jest również drugi człon koniunkcji, czyli $\neg\beta = 1$. \textbf{Reguła jest prawdziwa (poprawna).}
+\end{enumerate}
+
+Wszystkie cztery reguły wnioskowania w Zadaniu 7 są \textbf{prawdziwe (poprawne)}.
+
+% =========================================================================
+% ZADANIE 8
+% =========================================================================
+\zadanie{8}{Zapisz w postaci złożonych zdań logicznych stwierdzenia:\\
+(a) Ala jest zdolna lub ma szczęście, ale nie jest zdolną szczęściarą.\\
+(b) Chodzę do kina tylko gdy jest brzydka pogoda.\\
+(c) Dziś wyszłam wcześniej z domu, ale mimo to spóźniłam się na zajęcia.\\
+(d) Pada deszcz, przecież nie wygonię psa z domu.\\
+(e) Skoro lubisz seafood dostaniesz ostrygi na kolację.\\
+(f) Jeżdżę na rowerze gdy nie pada i mam czas, lecz jeśli pada chodzę na krótki spacer.\\
+(g) Pojadę na Wyspy Kanaryjskie, gdy zdam dobrze sesję; w przeciwnym razie będę dalej się uczyć i znajdę jakąś lekką pracę na wakacje.}
+
+\textbf{Rozwiązanie:}
+
+Wprowadzamy oznaczenia zdań atomowych i zapisujemy ich formalną strukturę:
+
+\begin{itemize}
+    \item \textbf{(a)} Niech $z$ -- ,,Ala jest zdolna'', $s$ -- ,,Ala ma szczęście''. Spójnik ,,ale'' w logice odpowiada koniunkcji ($\wedge$), a ,,zdolna szczęściara'' to koniunkcja $z \wedge s$.
+    \[
+        (z \vee s) \wedge \neg(z \wedge s) \quad \text{(równoważnie: } z \underline{\vee} s \text{)}
+    \]
+
+    \item \textbf{(b)} Niech $k$ -- ,,Chodzę do kina'', $p$ -- ,,Jest brzydka pogoda''. Zwrot ,,$A$ tylko gdy $B$'' oznacza, że $B$ jest warunkiem koniecznym dla $A$ ($A \Rightarrow B$).
+    \[
+        k \Rightarrow p
+    \]
+
+    \item \textbf{(c)} Niech $w$ -- ,,Dziś wyszłam wcześniej z domu'', $s$ -- ,,Spóźniłam się na zajęcia''. Spójnik ,,ale mimo to'' jest koniunkcją.
+    \[
+        w \wedge s
+    \]
+
+    \item \textbf{(d)} Niech $d$ -- ,,Pada deszcz'', $p$ -- ,,Wygonię psa z domu''. Zależność przyczynowo-skutkowa (,,skoro pada deszcz, to nie wygonię psa'') zapisywana jest jako implikacja:
+    \[
+        d \Rightarrow \neg p
+    \]
+
+    \item \textbf{(e)} Niech $s$ -- ,,Lubisz seafood'', $o$ -- ,,Dostaniesz ostrygi na kolację''.
+    \[
+        s \Rightarrow o
+    \]
+
+    \item \textbf{(f)} Niech $r$ -- ,,Jeżdżę na rowerze'', $p$ -- ,,Pada deszcz'', $c$ -- ,,Mam czas'', $s$ -- ,,Chodzę na krótki spacer''.
+    \[
+        ((\neg p \wedge c) \Rightarrow r) \wedge (p \Rightarrow s)
+    \]
+
+    \item \textbf{(g)} Niech $s$ -- ,,Zdam dobrze sesję'', $k$ -- ,,Pojadę na Wyspy Kanaryjskie'', $u$ -- ,,Będę dalej się uczyć'', $p$ -- ,,Znajdę jakąś lekką pracę na wakacje''.
+    \[
+        (s \Rightarrow k) \wedge (\neg s \Rightarrow (u \wedge p))
+    \]
+\end{itemize}
+
+% =========================================================================
+% ZADANIE 9
+% =========================================================================
+\zadanie{9}{Przećwicz kaligrafię podstawowych liter alfabetu greckiego, które będą często używane w trakcie studiów: $\alpha, \beta, \gamma, \delta, \varepsilon, \eta, \zeta, \theta, \lambda, \mu, \nu, \xi, \rho, \sigma, \Sigma, \tau, \chi, \psi, \varphi, \omega, \Omega$.}
+
+\textbf{Rozwiązanie:}
+
+Poniżej zestawiono nazwy, zapis drukarski oraz typowe zastosowania fizyczne i matematyczne wymienionych liter alfabetu greckiego jako wzornik do ćwiczeń pisma ręcznego:
+
+\begin{center}
+\small
+\begin{tabular}{ccl|ccl}
+\toprule
+\rowcolor{headerbg}
+\textbf{Litera} & \textbf{Nazwa} & \textbf{Przykładowe użycie} & \textbf{Litera} & \textbf{Nazwa} & \textbf{Przykładowe użycie} \\
+\midrule
+$\alpha$ & alfa & przyspieszenie kątowe, cząstka $\alpha$ & $\xi$ & ksi & zmienna losowa, długość koherencji \\
+$\beta$ & beta & stosunek $v/c$ w relatywistyce & $\rho$ & ro & gęstość masy, gęstość ładunku \\
+$\gamma$ & gamma & czynnik Lorentza, foton $\gamma$ & $\sigma$ & sigma & przewodność, odchylenie standardowe \\
+$\delta$ & delta & delta Diraca, wariacja $\delta S$ & $\Sigma$ & Sigma (duże) & symbol sumowania $\sum$ \\
+$\varepsilon$ & epsilon & przenikalność elektryczna, mała liczba & $\tau$ & tau & moment siły, czas własny, stała czasowa \\
+$\eta$ & eta & sprawność, lepkość dynamiczna & $\chi$ & chi & podatność magnetyczna/elektryczna \\
+$\zeta$ & dzeta & funkcja dzeta Riemanna, tłumienie & $\psi$ & psi & funkcja falowa w mechanice kwantowej \\
+$\theta$ & theta & kąt biegunowy, temperatura & $\varphi$ & fi & potencjał skalarny, kąt azymutalny \\
+$\lambda$ & lambda & długość fali, wartość własna & $\omega$ & omega & częstość kołowa, prędkość kątowa \\
+$\mu$ & mi & przenikalność magnetyczna, tarcie & $\Omega$ & Omega (duże) & om (jednostka oporu), kąt bryłowy \\
+$\nu$ & ni & częstotliwość, neutrino $\nu$ & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
