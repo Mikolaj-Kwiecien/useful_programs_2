@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/edukacja/
+https://mikolaj-kwiecien.github.io/edukacja/#teoria
     
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/edukacja
+https://github.com/Mikolaj-Kwiecien/edukacja
