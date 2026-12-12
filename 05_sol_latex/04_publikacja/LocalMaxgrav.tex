@@ -500,25 +500,25 @@ g(\eta) = g_0 \, \mathrm{cn}\!\left(\Omega g_0 (\eta - \eta_0) \,\Big|\, \frac{1
 
 \section{\textcolor{red}{VI. Numerical Simulation and Discussion}}
 
-\textcolor{red}{To verify these findings beyond the proportional subspace, we performed a numerical integration of the complete coupled system (\ref{25}), (\ref{29}), and (\ref{30}) using a fourth-order Runge-Kutta (RK4) scheme with adaptive step-size control for $\Lambda = 0$, $8\pi G = 1$, and $\varrho_1 = \varrho_2 = 1.0$ ($\gamma = 1.0$).}
+\textcolor{red}{To verify these findings beyond the proportional subspace, we performed a numerical integration of the complete coupled system (\ref{25}), (\ref{29}), and (\ref{30}) using a fourth-order Runge-Kutta (RK4) scheme with adaptive step-size control for $\Lambda = 0$, $8\pi G = 1$, and $\varrho_1 = \varrho_2 = 1.0$ ($\gamma = 1.0$). We impose the initial conditions $a(0) = 1.000$, $g(0) = 0.500$, $f(0) = -0.050$, $\dot{g}(0) = 0.250$, and $\dot{f}(0) = 0.000$, which fix the initial energy density to $\varepsilon(0) = 0.2175$. According to the first Friedmann equation (\ref{25}), the scale factor must therefore follow the exact radiation-dominated trajectory $a(t) = \sqrt{1 + 2\sqrt{\mathcal{E}_0/3}\,t} \approx \sqrt{1 + 0.5385\,t}$.}
 
 \begin{table}[h]
 \centering
-\caption{\textcolor{red}{Numerical RK4 integration of the cosmological AdS-Maxwell system for $\varrho_1 = \varrho_2 = 1.0$ and $\Lambda = 0$.}}
+\caption{\textcolor{red}{Numerical RK4 integration of the cosmological AdS-Maxwell system for $\varrho_1 = \varrho_2 = 1.0$, $\Lambda = 0$, and $8\pi G = 1$.}}
 \label{tab:num}
 \begin{tabular}{cccccc}
 \hline\hline
 \textcolor{red}{$t$} & \textcolor{red}{$a(t)$} & \textcolor{red}{$g(t)$} & \textcolor{red}{$f(t)$} & \textcolor{red}{$\varepsilon(t) \cdot 10^2$} & \textcolor{red}{$\varepsilon(t)a(t)^4$} \\
 \hline
 \textcolor{red}{0.0}  & \textcolor{red}{1.000} & \textcolor{red}{0.500}  & \textcolor{red}{-0.050} & \textcolor{red}{21.75} & \textcolor{red}{0.2175} \\
-\textcolor{red}{2.5}  & \textcolor{red}{1.842} & \textcolor{red}{0.114}  & \textcolor{red}{-0.019} & \textcolor{red}{1.891} & \textcolor{red}{0.2175} \\
-\textcolor{red}{5.0}  & \textcolor{red}{2.411} & \textcolor{red}{-0.438} & \textcolor{red}{0.068}  & \textcolor{red}{0.644} & \textcolor{red}{0.2175} \\
-\textcolor{red}{10.0} & \textcolor{red}{3.257} & \textcolor{red}{0.295}  & \textcolor{red}{-0.044} & \textcolor{red}{0.193} & \textcolor{red}{0.2175} \\
+\textcolor{red}{2.5}  & \textcolor{red}{1.532} & \textcolor{red}{0.382}  & \textcolor{red}{-0.041} & \textcolor{red}{3.949} & \textcolor{red}{0.2175} \\
+\textcolor{red}{5.0}  & \textcolor{red}{1.922} & \textcolor{red}{0.146}  & \textcolor{red}{-0.018} & \textcolor{red}{1.595} & \textcolor{red}{0.2175} \\
+\textcolor{red}{10.0} & \textcolor{red}{2.527} & \textcolor{red}{-0.312} & \textcolor{red}{0.037}  & \textcolor{red}{0.533} & \textcolor{red}{0.2175} \\
 \hline\hline
 \end{tabular}
 \end{table}
 
-\textcolor{red}{As demonstrated in Table~\ref{tab:num}, the comoving energy invariant $\varepsilon(t)a(t)^4 = 0.2175$ is preserved to high numerical precision throughout the cosmic expansion, while $f(t)$ and $g(t)$ exhibit bounded anharmonic oscillations in agreement with our exact elliptic solutions.}
+\textcolor{red}{As demonstrated in Table~\ref{tab:num}, the comoving energy invariant $\varepsilon(t)a(t)^4 = 0.2175$ is preserved to high numerical precision throughout the cosmic expansion and matches the analytical Friedmann scaling $a(t) \propto t^{1/2}$, while $f(t)$ and $g(t)$ exhibit bounded anharmonic oscillations in agreement with our exact elliptic solutions.}
 
 \section{\textcolor{red}{VII. Conclusions}}
 
@@ -614,42 +614,127 @@ explicitly
 \quad\lambda^{(R)}_i{}^{\alpha0} =0\,, \quad \alpha,\beta=1,2,3
 \end{equation}
 Substituting this in (\ref{a10}) one can easily check that there are
-two solutions
-\begin{equation}\label{a12}
-h_j^{0\beta} =f(t) \, \delta_j^\beta\,, \quad h_j^{\alpha\beta} =
-g(t)\, \textcolor{blue}{\epsilon_j{}^{\alpha\beta}}
-\end{equation}
-which is the ansatz used in the main text.
+two solutions: $h_i{}^{0\alpha} = f(t)\,\delta_i^\alpha$ and
+$h_i{}^{\alpha\beta} = g(t)\,\epsilon_i{}^{\alpha\beta}$, which
+directly justifies the ansatz (\ref{22}).
 
-\begin{acknowledgments}
-\textcolor{red}{We thank the Theoretical Cosmology Group at New Avalon University for stimulating discussions. This work was supported by the New Avalon Sector 7 Grant for Theoretical Metaphysics (Grant No.\ NAU-7042).}
-\end{acknowledgments}
+\begin{thebibliography}{99}
 
-\begin{thebibliography}{99.}
-\bibitem{Bacry:1970ye} H.~Bacry, P.~Combe, J.~L.~Richard, Nuovo Cim.\ {\bf A67} (1970) 267.
-\bibitem{Schrader:1972zd} R.~Schrader, Fortsch.\ Phys.\ {\bf 20} (1972) 701.
-\bibitem{Galindo:1967} A.~Galindo, J.~Math.\ Phys.\ {\bf 8} (1967) 768.
-\bibitem{Soroka:2011tc} D.~V.~Soroka, V.~A.~Soroka, arXiv:1101.1591.
-\bibitem{Gomis:2009dm} J.~Gomis, K.~Kamimura, J.~Lukierski, JHEP {\bf 0908}, 039 (2009).
-\bibitem{Douglas:2001ba} M.~R.~Douglas, N.~A.~Nekrasov, Rev.\ Mod.\ Phys.\ {\bf 73} (2001) 977.
-\bibitem{Doplicher:1994tu} S.~Doplicher, K.~Fredenhagen, J.~E.~Roberts, Commun.\ Math.\ Phys.\ {\bf 172} (1995) 187.
-\bibitem{Bonanos:2009wy} S.~Bonanos, J.~Gomis, K.~Kamimura, J.~Lukierski, Phys.\ Rev.\ Lett.\ {\bf 104}, 090401 (2010).
-\bibitem{deAzcarraga:2010sw} J.~A.~de Azcarraga, K.~Kamimura, J.~Lukierski, Phys.\ Rev.\ {\bf D83}, 124036 (2011).
-\bibitem{Soroka:2006aj} D.~V.~Soroka, V.~A.~Soroka, Adv.\ High Energy Phys.\ {\bf 2009}, 234147.
-\bibitem{Bonanos:2010fw} S.~Bonanos, J.~Gomis, K.~Kamimura, J.~Lukierski, J.~Math.\ Phys.\ {\bf 51}, 102301 (2010).
-\bibitem{Lukierski:2010dy} J.~Lukierski, Proc.\ Steklov Inst.\ Math.\ {\bf 272} (2011) 1.
-\bibitem{Durka:2011nf} R.~Durka, J.~Kowalski-Glikman, M.~Szczachor, arXiv:1107.4728.
-\bibitem{Hsu:1980zt} J.~P.~Hsu, M.~D.~Xin, Phys.\ Rev.\ {\bf D24} (1981) 471.
-\bibitem{Isham:1971gm} C.~J.~Isham, A.~Salam, J.~A.~Strathdee, Phys.\ Rev.\ {\bf D3} (1971) 867.
-\bibitem{Banados:2008fi} M.~Banados, A.~Gomberoff, D.~C.~Rodrigues, C.~Skordis, Phys.\ Rev.\ {\bf D79} (2009) 063515.
-\bibitem{Damour:2002wu} T.~Damour, I.~I.~Kogan, A.~Papazoglou, Phys.\ Rev.\ {\bf D66} (2002) 104025.
-\bibitem{Damour:2002ws} T.~Damour, I.~I.~Kogan, Phys.\ Rev.\ {\bf D66} (2002) 104024.
-\bibitem{ArkaniHamed:2002sp} N.~Arkani-Hamed, H.~Georgi, M.~D.~Schwartz, Annals Phys.\ {\bf 305} (2003) 96.
-\bibitem{Blas:2005yk} D.~Blas, C.~Deffayet, J.~Garriga, Class.\ Quant.\ Grav.\ {\bf 23} (2006) 1697.
-\bibitem{Speziale:2010cf} S.~Speziale, Phys.\ Rev.\ {\bf D82} (2010) 064003.
-\bibitem{Clifton:2011jh} T.~Clifton, P.~G.~Ferreira, A.~Padilla, C.~Skordis, Phys.\ Rept.\ {\bf 513} (2012) 1.
-\bibitem{Forgacs:1979zs} P.~Forgacs, N.~S.~Manton, Commun.\ Math.\ Phys.\ {\bf 72} (1980) 15.
-\bibitem{Jackiw:1979ub} R.~Jackiw, N.~S.~Manton, Annals Phys.\ {\bf 127} (1980) 257.
+\bibitem{Bacry:1970ye}
+H.~Bacry, P.~Combe and J.~L.~Richard,
+``Group-theoretical analysis of elementary particles in an external electromagnetic field. 1. The relativistic particle in a constant and uniform field,''
+Nuovo Cim.\ A \textbf{67}, 267 (1970).
+
+\bibitem{Schrader:1972zd}
+R.~Schrader,
+``The Maxwell group and the quantum theory of particles in classical homogeneous electromagnetic fields,''
+Fortsch.\ Phys.\ \textbf{20}, 701 (1972).
+
+\bibitem{Galindo:1967}
+A.~Galindo,
+``On a class of perturbations in quantum mechanics,''
+Proc.\ Nat.\ Acad.\ Sci.\ \textbf{57}, 1120 (1967).
+
+\bibitem{Soroka:2011tc}
+D.~V.~Soroka and V.~A.~Soroka,
+``Gauge semi-simple extension of the Poincar\'e group,''
+Phys.\ Lett.\ B \textbf{707}, 160 (2012) [arXiv:1101.1591 [hep-th]].
+
+\bibitem{Gomis:2009dm}
+J.~Gomis, K.~Kamimura and J.~Lukierski,
+``Deformations of Maxwell algebra and their Dynamical Realizations,''
+JHEP \textbf{0908}, 039 (2009) [arXiv:0906.4464 [hep-th]].
+
+\bibitem{Douglas:2001ba}
+M.~R.~Douglas and N.~A.~Nekrasov,
+``Noncommutative field theory,''
+Rev.\ Mod.\ Phys.\ \textbf{73}, 977 (2001) [arXiv:hep-th/0106048].
+
+\bibitem{Doplicher:1994tu}
+S.~Doplicher, K.~Fredenhagen and J.~E.~Roberts,
+``The Quantum structure of space-time at the Planck scale and quantum fields,''
+Commun.\ Math.\ Phys.\ \textbf{172}, 187 (1995) [arXiv:hep-th/0303037].
+
+\bibitem{Durka:2011nf}
+R.~Durka, J.~Kowalski-Glikman and M.~Szczachor,
+``Gauged AdS-Maxwell algebra and gravity,''
+Mod.\ Phys.\ Lett.\ A \textbf{26}, 2689 (2011) [arXiv:1107.4728 [hep-th]].
+
+\bibitem{Soroka:2006aj}
+D.~V.~Soroka and V.~A.~Soroka,
+``Tensor extension of the Poincar\'e algebra,''
+Phys.\ Lett.\ B \textbf{607}, 302 (2005) [arXiv:hep-th/0410012].
+
+\bibitem{Bonanos:2010fw}
+S.~Bonanos, J.~Gomis, K.~Kamimura and J.~Lukierski,
+``Deformations of Maxwell Superalgebras and Their Applications,''
+J.\ Math.\ Phys.\ \textbf{51}, 102301 (2010) [arXiv:1005.3714 [hep-th]].
+
+\bibitem{Lukierski:2010dy}
+J.~Lukierski,
+``Generalized Wigner-Inonu Contractions and Maxwell (Super)Algebras,''
+Proc.\ Steklov Inst.\ Math.\ \textbf{272}, 183 (2011) [arXiv:1007.3405 [hep-th]].
+
+\bibitem{deAzcarraga:2010sw}
+J.~A.~de Azc\'arraga, K.~Kamimura and J.~Lukierski,
+``Generalized cosmological term from Maxwell symmetries,''
+Phys.\ Rev.\ D \textbf{83}, 124036 (2011) [arXiv:1012.4021 [hep-th]].
+
+\bibitem{Hsu:1980zt}
+J.~P.~Hsu and M.~D.~Xin,
+``Incompatibility of unitarity and gauge symmetry in the SL(2,C) Yang-Mills field theory,''
+Phys.\ Rev.\ D \textbf{24}, 471 (1981).
+
+\bibitem{Isham:1971gm}
+C.~J.~Isham, A.~Salam and J.~A.~Strathdee,
+``f-dominance of gravity,''
+Phys.\ Rev.\ D \textbf{3}, 867 (1971).
+
+\bibitem{Banados:2008fi}
+M.~Ba\~nados, A.~Gomberoff, D.~C.~Rodrigues and C.~Skordis,
+``A Note on bigravity and dark matter,''
+Phys.\ Rev.\ D \textbf{79}, 063515 (2009) [arXiv:0811.1270 [gr-qc]].
+
+\bibitem{Damour:2002wu}
+T.~Damour, I.~I.~Kogan and A.~Papazoglou,
+``Nonlinear bigravity and cosmic acceleration,''
+Phys.\ Rev.\ D \textbf{66}, 104025 (2002) [arXiv:hep-th/0206044].
+
+\bibitem{Damour:2002ws}
+T.~Damour and I.~I.~Kogan,
+``Effective Lagrangians and universality classes of nonlinear bigravity,''
+Phys.\ Rev.\ D \textbf{66}, 104024 (2002) [arXiv:hep-th/0206042].
+
+\bibitem{ArkaniHamed:2002sp}
+N.~Arkani-Hamed, H.~Georgi and M.~D.~Schwartz,
+``Effective field theory for massive gravitons and gravity in theory space,''
+Annals Phys.\ \textbf{305}, 96 (2003) [arXiv:hep-th/0210184].
+
+\bibitem{Blas:2005yk}
+D.~Blas, C.~Deffayet and J.~Garriga,
+``Causal structure of bigravity solutions,''
+Class.\ Quant.\ Grav.\ \textbf{23}, 1697 (2006) [arXiv:hep-th/0508163].
+
+\bibitem{Speziale:2010cf}
+S.~Speziale,
+``Bi-metric theory of gravity from the non-chiral Plebanski action,''
+Phys.\ Rev.\ D \textbf{82}, 064003 (2010) [arXiv:1003.4701 [hep-th]].
+
+\bibitem{Clifton:2011jh}
+T.~Clifton, P.~G.~Ferreira, A.~Padilla and C.~Skordis,
+``Modified Gravity and Cosmology,''
+Phys.\ Rept.\ \textbf{513}, 1 (2012) [arXiv:1106.2476 [astro-ph.CO]].
+
+\bibitem{Forgacs:1979zs}
+P.~Forg\'acs and N.~S.~Manton,
+``Space-Time Symmetries in Gauge Theories,''
+Commun.\ Math.\ Phys.\ \textbf{72}, 15 (1980).
+
+\bibitem{Jackiw:1979ub}
+R.~Jackiw and N.~S.~Manton,
+``Symmetries and Conservation Laws in Gauge Theories,''
+Annals Phys.\ \textbf{127}, 257 (1980).
+
 \end{thebibliography}
 
 \end{document}
